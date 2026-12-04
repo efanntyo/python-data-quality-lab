@@ -19,3 +19,12 @@ Result: **28 test methods passed**. The demo ran the actual CLI for both bundled
 The inventory rejects include two rows sharing a normalized composite key, plus four field-validation failures. Invalid non-key values do not hide an otherwise parseable duplicate key. Unit/subprocess checks cover malformed UTF-8, NULs, malformed quoting, wrong row widths, exact headers, ISO dates, decimal precision, numeric limits, schema errors and reproducible artifacts.
 
 This is correctness evidence on small synthetic examples, not a load benchmark, security audit or evaluation on operational company data. Only Python 3.12 was exercised locally; the CI matrix is configured separately for 3.11, 3.12 and 3.13. Confirm remote run results in the repository Actions tab before calling those environments validated.
+
+
+## Published CI and packaging
+
+The [first GitHub Actions run](https://github.com/efanntyo/python-data-quality-lab/actions/runs/47396254307) succeeded on all three Python jobs (3.11, 3.12 and 3.13) for commit `7a598c4d94716c4c6fff880a86c8bdcbff1a9bdb`. This confirms the configured tests and real-process demo passed on those runners.
+
+A local wheel was also built and installed into a temporary Python 3.12 environment using `pip install --no-deps --no-build-isolation --no-index .`; the installed `dq-lab --help` command succeeded. This packaging check does not require a registry upload.
+
+The first CI run reported Node 20 deprecation warnings from the action wrappers. The workflow now pins the verified official v7 commit refs for checkout and setup-python, removing dependency on the older wrapper runtime. The runtime Python application code is unchanged; inspect the latest Actions run to verify this workflow update.
