@@ -1,0 +1,5 @@
+work_order,asset,repair_hours,priority,completed_on
+WO-001,PUMP-01,1.50,normal,2026-12-05
+WO-002,CRANE-02,0,urgent,
+WO-003,FURNACE-01,NaN,urgent,2026-12-05
+WO-004,PUMP-02,73,normal,2026-12-05

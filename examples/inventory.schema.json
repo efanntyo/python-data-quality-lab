@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "columns": {
+    "sku": {"type": "string"},
+    "warehouse": {"type": "enum", "values": ["WH-A", "WH-B"]},
+    "quantity": {"type": "integer", "min": "0"},
+    "unit_cost": {"type": "decimal", "min": "0"},
+    "snapshot_date": {"type": "date"}
+  },
+  "unique_by": ["sku", "warehouse"]
+}

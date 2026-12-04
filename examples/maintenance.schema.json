@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "columns": {
+    "work_order": {"type": "string"},
+    "asset": {"type": "string"},
+    "repair_hours": {"type": "decimal", "min": "0", "max": "72"},
+    "priority": {"type": "enum", "values": ["normal", "urgent"]},
+    "completed_on": {"type": "date", "required": false}
+  },
+  "unique_by": ["work_order"]
+}
