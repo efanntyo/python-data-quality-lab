@@ -23,7 +23,8 @@ Expected output:
 ```text
 inventory: 8 total / 2 accepted / 6 rejected; source unchanged; overwrite refused
 maintenance: 4 total / 2 accepted / 2 rejected; source unchanged; overwrite refused
-PASS: both CLI workflows verified; temporary outputs removed
+cross-field: 4 total / 2 accepted / 2 rejected; source unchanged; overwrite refused
+PASS: all three CLI workflows verified; temporary outputs removed
 ```
 
 These small examples exercise behavior; they are not a benchmark or a measurement of real company data quality.
@@ -100,7 +101,8 @@ The source bytes are never changed. Rejects contain the original **parsed cell v
 flowchart TD
     A["CSV bytes + JSON schema"] --> B["Parse and check structure"]
     B --> C["Normalize and validate fields"]
-    C --> D["Reject all duplicate keys"]
+    C --> R["Check explicit cross-field rules"]
+    R --> D["Reject all duplicate keys"]
     D --> E["Stage complete artifacts"]
     E --> F["Publish new output directory"]
 ```
@@ -118,7 +120,7 @@ python3 -m unittest discover -s tests -v
 python3 demo.py
 ```
 
-The initial suite has 28 test methods, including subprocess CLI checks, decimal precision, strict dates, duplicate groups, malformed encodings/CSV, multiline cells, conservative normalization, source preservation, deterministic artifacts and refusal to overwrite. GitHub Actions runs the same commands on Python 3.11, 3.12 and 3.13. See [validation evidence](docs/VALIDATION.md) for the initial local result and scope.
+The suite has 36 test methods, including subprocess CLI checks, decimal precision, strict dates, duplicate groups, malformed encodings/CSV, multiline cells, conservative normalization, source preservation, deterministic artifacts and refusal to overwrite. GitHub Actions runs the same commands on Python 3.11, 3.12 and 3.13. See [validation evidence](docs/VALIDATION.md) for the initial local result and scope.
 
 Optional installation for a `dq-lab` command:
 
@@ -131,7 +133,7 @@ Installation uses setuptools and may access a package registry for build depende
 
 ## Next milestones
 
-1. Add cross-field business rules with explicit rule identifiers and test cases.
+1. Cross-field numeric/date ordering with explicit rule IDs is implemented; see [contract and runnable example](docs/CROSS_FIELD.md).
 2. Evaluate larger synthetic exports and document memory/time measurements.
 3. Add an optional review UI only after the CLI contract is stable.
 

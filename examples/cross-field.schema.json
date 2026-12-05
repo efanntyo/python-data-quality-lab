@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "columns": {
+    "id": {
+      "type": "string"
+    },
+    "reserved": {
+      "type": "integer",
+      "min": "0"
+    },
+    "available": {
+      "type": "decimal",
+      "min": "0"
+    },
+    "start": {
+      "type": "date"
+    },
+    "end": {
+      "type": "date",
+      "required": false
+    }
+  },
+  "unique_by": [
+    "id"
+  ],
+  "rules": [
+    {
+      "id": "stock-limit",
+      "left": "reserved",
+      "op": "le",
+      "right": "available"
+    },
+    {
+      "id": "date-order",
+      "left": "start",
+      "op": "le",
+      "right": "end"
+    }
+  ]
+}

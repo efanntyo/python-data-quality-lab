@@ -19,7 +19,7 @@ def require(condition, message):
 
 def main():
     with tempfile.TemporaryDirectory() as directory:
-        for name, expected in (("inventory", (8, 2, 6)), ("maintenance", (4, 2, 2))):
+        for name, expected in (("inventory", (8, 2, 6)), ("maintenance", (4, 2, 2)), ("cross-field", (4, 2, 2))):
             source = ROOT / "examples" / f"{name}.csv"
             before = hashlib.sha256(source.read_bytes()).hexdigest()
             output = Path(directory) / name
@@ -37,11 +37,16 @@ def main():
                 require(len(list(csv.DictReader(stream))) == expected[1], "wrong clean CSV count")
             rejects = [json.loads(line) for line in (output / "rejected.jsonl").read_text().splitlines()]
             require(len(rejects) == expected[2], "wrong reject count")
+            if name == "cross-field":
+                require(summary["errors_by_code"] == {"cross_field": 2, "invalid_value": 1},
+                        "wrong cross-field errors")
+                require([e.get("rule_id") for e in rejects[0]["errors"]] ==
+                        ["stock-limit", "date-order"], "wrong rule IDs")
             rerun = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
             require(rerun.returncode == 2, "existing output should not be overwritten")
             print(f"{name}: {expected[0]} total / {expected[1]} accepted / {expected[2]} rejected; "
                   "source unchanged; overwrite refused")
-    print("PASS: both CLI workflows verified; temporary outputs removed")
+    print("PASS: all three CLI workflows verified; temporary outputs removed")
 
 
 if __name__ == "__main__":

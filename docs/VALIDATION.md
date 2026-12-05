@@ -28,3 +28,7 @@ The [first GitHub Actions run](https://github.com/efanntyo/python-data-quality-l
 A local wheel was also built and installed into a temporary Python 3.12 environment using `pip install --no-deps --no-build-isolation --no-index .`; the installed `dq-lab --help` command succeeded. This packaging check does not require a registry upload.
 
 The first CI run reported Node 20 deprecation warnings from the action wrappers. The workflow now pins the verified official v7 commit refs for checkout and setup-python, removing dependency on the older wrapper runtime. The runtime Python application code is unchanged; inspect the latest Actions run to verify this workflow update.
+
+## Cross-field milestone — 5 December 2026
+
+36 local tests and all three CLI demos pass on Python 3.12.16/Linux. [Contract, examples and scope](CROSS_FIELD.md). Earlier CI links above concern the initial release; check the milestone commit workflow separately.

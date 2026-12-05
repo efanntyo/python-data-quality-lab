@@ -33,8 +33,8 @@ def _decimal(value):
 
 def check_schema(schema):
     """Reject unknown options and ambiguous rules instead of ignoring them."""
-    if not isinstance(schema, dict) or set(schema) - {"version", "columns", "unique_by"}:
-        raise QualityError("schema must contain only version, columns and unique_by")
+    if not isinstance(schema, dict) or set(schema) - {"version", "columns", "unique_by", "rules"}:
+        raise QualityError("schema must contain only version, columns, unique_by and rules")
     if type(schema.get("version")) is not int or schema["version"] != 1:
         raise QualityError("schema version must be 1")
     columns = schema.get("columns")
@@ -79,6 +79,26 @@ def check_schema(schema):
         raise QualityError("unique_by must be a list of distinct known column names")
     if any(not columns[k].get("required", True) for k in unique):
         raise QualityError("unique_by columns must be required")
+    rules = schema.get("rules", [])
+    if not isinstance(rules, list):
+        raise QualityError("rules must be a list")
+    identifiers = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or set(rule) != {"id", "left", "op", "right"}:
+            raise QualityError("cross-field rules require exactly id, left, op and right")
+        identifier = rule["id"]
+        if (not isinstance(identifier, str) or not identifier.strip()
+                or identifier != identifier.strip() or identifier in identifiers):
+            raise QualityError("rule IDs must be unique nonempty strings without outer whitespace")
+        identifiers.add(identifier)
+        left, right = rule["left"], rule["right"]
+        if any(not isinstance(k, str) or k not in columns for k in (left, right)) or left == right:
+            raise QualityError("rule operands must be distinct known columns")
+        if rule["op"] != "le":
+            raise QualityError("only the le (less than or equal) cross-field operator is supported")
+        kinds = {columns[left]["type"], columns[right]["type"]}
+        if not (kinds <= {"integer", "decimal"} or kinds == {"date"}):
+            raise QualityError("le requires two numeric columns or two date columns")
     return schema
 
 
@@ -149,6 +169,17 @@ def validate(source, schema):
                     except ValueError as exc:
                         row["errors"].append({"column": name, "code": "invalid_value",
                                               "message": str(exc)})
+            for rule in schema.get("rules", []):
+                left, right = rule["left"], rule["right"]
+                values = row["normalized"]
+                # Invalid/blank operands already have field semantics; never infer missing values.
+                if not values.get(left) or not values.get(right):
+                    continue
+                convert = date.fromisoformat if columns[left]["type"] == "date" else Decimal
+                if convert(values[left]) > convert(values[right]):
+                    row["errors"].append({"column": left, "code": "cross_field",
+                                          "rule_id": rule["id"],
+                                          "message": f"{left} must be less than or equal to {right}"})
             rows.append(row)
     except csv.Error as exc:
         raise QualityError(f"malformed CSV near physical line {reader.line_num}: {exc}") from exc
