@@ -120,7 +120,15 @@ python3 -m unittest discover -s tests -v
 python3 demo.py
 ```
 
-The suite has 44 test methods, including subprocess CLI checks, decimal precision, strict dates, duplicate groups, malformed encodings/CSV, multiline cells, conservative normalization, source preservation, deterministic artifacts and refusal to overwrite. GitHub Actions runs the same commands on Python 3.11, 3.12 and 3.13. See [validation evidence](docs/VALIDATION.md) for the initial local result and scope.
+The suite has 52 test methods, including subprocess CLI checks, decimal precision, strict dates, duplicate groups, malformed encodings/CSV, multiline cells, conservative normalization, source preservation, deterministic artifacts and refusal to overwrite. GitHub Actions runs the same commands on Python 3.11, 3.12 and 3.13. See [validation evidence](docs/VALIDATION.md) for dated results and scope.
+
+To check the committed scaling evidence without rerunning its timing measurements:
+
+```sh
+python3 verify_scaling.py
+```
+
+This regenerates the synthetic inputs and validation results, checks hashes/counts and recalculates summaries from the nine saved samples. [Reviewer walkthrough and a failing control](docs/VERIFYING_SCALING.md) explain what `PASS` establishes. Historical timings and environment remain recorded claims, not independently attested measurements.
 
 Optional installation for a `dq-lab` command:
 

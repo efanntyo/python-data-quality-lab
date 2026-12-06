@@ -17,3 +17,5 @@ jobs:
       - run: python demo.py
       - name: Scaling harness correctness smoke (no timing threshold)
         run: python benchmark_scaling.py --sizes 100 --repeats 2 > /tmp/dq-scaling-smoke.json
+      - name: Verify committed scaling evidence (no remeasurement)
+        run: python verify_scaling.py

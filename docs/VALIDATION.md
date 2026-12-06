@@ -36,3 +36,9 @@ The first CI run reported Node 20 deprecation warnings from the action wrappers.
 ## Scaling measurement milestone — 6 December 2026
 
 44 tests and all three CLI demos passed on CPython 3.12.16/Linux. Eight new harness tests cover correctness oracles, result drift, measurement summaries and process/CLI failures. [Protocol, measured results and boundaries](SCALING.md). Validator source and existing demo behavior remain unchanged; timing values are not CI thresholds.
+
+## Saved-evidence verification — 6 December 2026, evening
+
+52 tests, all three existing CLI demos and `python3 verify_scaling.py` passed locally on CPython 3.12.16/Linux. The eight additional tests include tampering with complete result hashes across every repeat while keeping totals unchanged, raw-run drift, strict count types, invalid JSON/samples, protocol/source drift, recomputed arithmetic and actual CLI failures. A real subprocess verifies the full committed report from another working directory. The documented temporary-copy failing control also passes.
+
+[Reviewer commands, expected output and limits](VERIFYING_SCALING.md). Verification regenerates results and checks saved sample arithmetic without rerunning timings. An explicit test shows that self-consistent invented times can pass: `PASS` does not authenticate historical performance or machine metadata. The validator and nine historical measurement records are unchanged. Check the increment's remote Actions run separately before calling its new workflow step validated on the full Python matrix.

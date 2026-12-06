@@ -53,11 +53,19 @@ Every measured run must match those counts, keep the input hash, and agree on in
 
 ## Verification and limits
 
+Check the committed evidence without remeasuring performance:
+
+```sh
+python3 verify_scaling.py
+```
+
+The [reviewer walkthrough](VERIFYING_SCALING.md) gives expected output, a failing control and precise limits. It recomputes complete validation-result hashes and checks sample arithmetic; it does not attest historical timing or hardware. CI runs this command alongside the small fresh-worker smoke.
+
 ```sh
 python3 -m unittest discover -s tests -v
 python3 demo.py
 ```
 
-44 tests passed locally on Python 3.12.16/Linux: the prior 36 plus 8 new harness tests for exact fixture membership, scaling partitions, rejected configs, independently calculated medians, result drift, wrong validator output, subprocess portability, CLI failure and worker failure. The existing three CLI demos pass. CI adds a 100-row/two-process correctness smoke for Python 3.11–3.13, with no timing threshold and no comparison to host-specific measured numbers.
+At the midday measurement milestone, 44 tests passed locally on Python 3.12.16/Linux: the prior 36 plus 8 new harness tests for exact fixture membership, scaling partitions, rejected configs, independently calculated medians, result drift, wrong validator output, subprocess portability, CLI failure and worker failure. The evening evidence verifier adds 8 tests, bringing the suite to 52. The existing three CLI demos pass. CI adds a 100-row/two-process correctness smoke for Python 3.11–3.13, with no timing threshold and no comparison to host-specific measured numbers.
 
 The lab still targets modest local exports with in-memory processing. Row width, string length, rejection density, rule count, hardware, interpreter, runtime load and disk output all affect actual cost. Future work should compare rejection-density and wider-record workloads before selecting a streaming/persistent design; keep correctness oracles and input preservation in those comparisons.
