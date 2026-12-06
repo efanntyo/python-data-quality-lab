@@ -32,3 +32,7 @@ The first CI run reported Node 20 deprecation warnings from the action wrappers.
 ## Cross-field milestone — 5 December 2026
 
 36 local tests and all three CLI demos pass on Python 3.12.16/Linux. [Contract, examples and scope](CROSS_FIELD.md). Earlier CI links above concern the initial release; check the milestone commit workflow separately.
+
+## Scaling measurement milestone — 6 December 2026
+
+44 tests and all three CLI demos passed on CPython 3.12.16/Linux. Eight new harness tests cover correctness oracles, result drift, measurement summaries and process/CLI failures. [Protocol, measured results and boundaries](SCALING.md). Validator source and existing demo behavior remain unchanged; timing values are not CI thresholds.

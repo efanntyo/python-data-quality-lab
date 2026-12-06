@@ -120,7 +120,7 @@ python3 -m unittest discover -s tests -v
 python3 demo.py
 ```
 
-The suite has 36 test methods, including subprocess CLI checks, decimal precision, strict dates, duplicate groups, malformed encodings/CSV, multiline cells, conservative normalization, source preservation, deterministic artifacts and refusal to overwrite. GitHub Actions runs the same commands on Python 3.11, 3.12 and 3.13. See [validation evidence](docs/VALIDATION.md) for the initial local result and scope.
+The suite has 44 test methods, including subprocess CLI checks, decimal precision, strict dates, duplicate groups, malformed encodings/CSV, multiline cells, conservative normalization, source preservation, deterministic artifacts and refusal to overwrite. GitHub Actions runs the same commands on Python 3.11, 3.12 and 3.13. See [validation evidence](docs/VALIDATION.md) for the initial local result and scope.
 
 Optional installation for a `dq-lab` command:
 
@@ -134,7 +134,7 @@ Installation uses setuptools and may access a package registry for build depende
 ## Next milestones
 
 1. Cross-field numeric/date ordering with explicit rule IDs is implemented; see [contract and runnable example](docs/CROSS_FIELD.md).
-2. Evaluate larger synthetic exports and document memory/time measurements.
+2. [Scaling protocol and actual measurements](docs/SCALING.md) now cover 1,000/10,000/25,000 rows with isolated repetitions and correctness hashes. Next compare rejection density and wider records.
 3. Add an optional review UI only after the CLI contract is stable.
 
 There is no live ERP integration, automatic imputation, streaming engine or machine-learning anomaly detector in this version. CSV outputs are data files; spreadsheet-formula escaping is not performed, so review untrusted exports before opening them in a spreadsheet application.
